@@ -6,6 +6,7 @@ Standard library only. "hook" runs with the Python of talkback's venv.
 
 import argparse
 import ctypes
+import io
 import json
 import os
 import re
@@ -314,7 +315,8 @@ def print_rules() -> None:
 
 
 def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     command, *args = sys.argv[1:] or [""]
     if command in ("hook", "rules"):
         try:

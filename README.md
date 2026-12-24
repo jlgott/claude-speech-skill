@@ -12,20 +12,33 @@ skills, `/speech-on` and `/speech-off`. The work is done by two independent prog
 
 Both run offline after setup.
 
-## Needs
-
-Windows, [Git for Windows](https://git-scm.com/download/win) (for Git Bash) and
-[uv](https://docs.astral.sh/uv/).
-
 ## Install
 
-Copy the two folders in `skills/` into `~/.claude/skills/`. Keep both: `speech-off` uses the
-scripts of `speech-on`. In Git Bash, from this repository:
+You need Windows, [Claude Code](https://code.claude.com),
+[Git for Windows](https://git-scm.com/download/win) (for Git Bash) and
+[uv](https://docs.astral.sh/uv/). If uv is missing, the skill offers to install it.
 
-    mkdir -p ~/.claude/skills
-    cp -r skills/speech-on skills/speech-off ~/.claude/skills/
+1. In Git Bash, download this repository and copy its two skills:
 
-Or link them, so that a `git pull` updates them. In PowerShell, from this repository:
+       git clone https://github.com/jlgott/claude-speech-skill
+       cd claude-speech-skill
+       mkdir -p ~/.claude/skills
+       cp -r skills/speech-on skills/speech-off ~/.claude/skills/
+
+2. Start a new Claude Code session and type `/speech-on`.
+3. Answer its questions. It looks for talkback and holdsay on this machine first, and asks before
+   it downloads what is missing and before it changes `settings.json`.
+4. Start holdsay, in its folder: `uv run holdsay`. talkback starts by itself.
+5. Hold Left Ctrl, speak, let go. Say "enter" at the end to send. Claude answers aloud; tap Left
+   Ctrl to stop it.
+
+Both programs watch the keyboard for Left Ctrl, and security software may ask about that. On a
+work machine, check with your IT team first.
+
+To update: `git pull`, then copy the two folders again. Keep both folders: `speech-off` uses the
+scripts of `speech-on`.
+
+Or link the folders in place of copying, so that a `git pull` is enough. In PowerShell, from this repository:
 
     foreach ($name in "speech-on", "speech-off") {
         New-Item -ItemType Junction -Path "$HOME\.claude\skills\$name" -Target "$PWD\skills\$name"

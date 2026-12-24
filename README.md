@@ -1,5 +1,7 @@
 # claude-speech-skill
 
+**Windows only. English only.**
+
 Talk with Claude Code: you speak, it answers aloud. This repository is only the glue, as two
 skills, `/speech-on` and `/speech-off`. The work is done by two independent programs:
 
@@ -37,8 +39,8 @@ If `CLAUDE_CONFIG_DIR` is set, use that folder in place of `~/.claude`.
     /speech-on female 1.5      and choose the voice and speed (0.5 to 2.0)
     /speech-off                turn it off and stop talking
 
-The first time, Claude searches this machine for the two programs. It asks before it downloads
-or installs anything, and again before it changes `settings.json`.
+The first time, Claude searches this machine for the two programs and uses the copies it finds. It
+downloads only what is missing, and asks before it downloads or installs anything, and again before it changes `settings.json`.
 
 ## What setup changes
 

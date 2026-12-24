@@ -129,6 +129,8 @@ def search(names: list[str]) -> dict[str, list[str]]:
             matches[name].append(Path(os.path.realpath(folder)).as_posix())
         if depth < DEPTH:
             queue.extend((sub, depth + 1) for sub in subfolders(folder))
+    if queue:
+        print("The search did not finish: some folders were not checked.")
     return matches
 
 

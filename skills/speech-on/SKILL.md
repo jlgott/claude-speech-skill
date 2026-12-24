@@ -5,13 +5,17 @@ argument-hint: "[male|female] [speed 0.5-2.0]"
 allowed-tools: Bash(bash "${CLAUDE_SKILL_DIR}/scripts/speech.sh" on *)
 shell: bash
 ---
+The speech script has already run. This is its output:
+
+<speech-script-output>
 !`bash "${CLAUDE_SKILL_DIR}/scripts/speech.sh" on $ARGUMENTS`
+</speech-script-output>
 
-The script has already run; its output is above. Do not run it again except where a step below says to. Do the one case that fits.
+Do not run the script again except where a step below says to. Do the one case that fits.
 
-## The output is the speech rules
+## The output says SPEECH IS ON
 
-Speech is on, and the rules apply from now on. Reply with exactly: "Speech is on." and nothing else. If the output also shows an error (a bad voice or speed), add one sentence that says so.
+The rules in the output apply from now on. Reply with exactly: "Speech is on." and nothing else. If the output also shows an error (a bad voice or speed), add one sentence that says so.
 
 ## The output says WINDOWS ONLY
 

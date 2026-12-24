@@ -176,6 +176,7 @@ def turn_on(words: list[str]) -> None:
         talkback(folder, "--save", *save)
     CLAUDE.mkdir(parents=True, exist_ok=True)
     FLAG.touch()
+    print("SPEECH IS ON\n")
     print(RULES.read_text(encoding="utf-8"), end="")
 
 
@@ -313,7 +314,7 @@ def print_rules() -> None:
 
 
 def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     command, *args = sys.argv[1:] or [""]
     if command in ("hook", "rules"):
         try:

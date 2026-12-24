@@ -59,3 +59,7 @@ also run `setup` again (ask Claude), so that the hooks point to the new place.
 `remove` takes out the two hooks and the config. It never deletes talkback or holdsay.
 For linked folders, delete the two links in place of the last line:
 `cmd //c rmdir "$(cygpath -w ~/.claude/skills/speech-on)"`, and the same for `speech-off`.
+
+## License
+
+MIT (see `LICENSE`).
